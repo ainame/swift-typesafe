@@ -1,10 +1,10 @@
 # Upstream basis
 
-- Primary behavior: [TypeSafe Python SDK v0.7.5](https://github.com/typesafe-ai/typesafe-sdk-python/tree/v0.7.5), pinned in `vendor/typesafe-sdk-python`.
+- Primary behavior: [TypeSafe Python SDK v0.7.6](https://github.com/typesafe-ai/typesafe-sdk-python/tree/v0.7.6), pinned in `vendor/typesafe-sdk-python`.
 - Secondary reference: [TypeSafe JS SDK v0.7.0](https://github.com/typesafe-ai/typesafe-sdk-js/tree/v0.7.0).
-- Python reviewed commit: `f36e68549ceca3191e5791e5f99ea1baa1a258b5`.
+- Python reviewed commit: `023fdc925d740a6ab4a7a31488b75c90e6bd289e`.
 - JS reviewed commit: `b844cd1aca12855a5d24a2df52a1401c86e7d37a`.
-- Reviewed: 2026-10-15.
+- Reviewed: 2026-11-28.
 - HTTP dependency: `apple/swift-http-api-proposal` 0.2.1, exact version.
 - Swift: 6.4.0 via swiftly; SwiftSyntax 604.0.0.
 
@@ -14,6 +14,7 @@ MAJOR.MINOR follows the Python SDK release; PATCH belongs to this package (see [
 
 | Swift release | Python SDK | Notes |
 | --- | --- | --- |
+| 0.7.6 (planned) | 0.7.6 | Question model non-finite number serialization parity |
 | 0.7.5 | 0.7.5 | Images, Box, compression, and request validation sync |
 | 0.7.4 | 0.7.2 | Swift-only: preserve Choice and Noul criteria order |
 | 0.7.3 | 0.7.2 | Upstream packaging and documentation sync; no runtime change |
@@ -54,3 +55,5 @@ JS 0.7.0 adds similar asset/Box APIs and optional zstd. Its stricter checks for 
 - Linux verification was attempted in Docker, but the Swift image could not be unpacked after the host exhausted available disk space. No local Linux tests ran.
 - Hosted CI for the merged SDK sync passed on macOS 26 (both HTTP backends) and Ubuntu 24.04: [run](https://github.com/ainame/swift-typesafe/actions/runs/38870063001).
 - All six live image/Box example scenarios passed against `jev-1.14.0` on 2026-10-16; see `docs/parity.md`. Apple mobile device/simulator tests were not run.
+
+Python 0.7.6 fixes non-finite numbers in question models. Swift already encodes these strings through the shared JSONValue path; regression coverage includes Noul, Choice, Score, and Box. JS remains at 0.7.0.

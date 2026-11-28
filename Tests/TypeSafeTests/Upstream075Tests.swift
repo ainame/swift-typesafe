@@ -64,12 +64,18 @@ func upstreamValidationRejectsEmptyQuestions(question: Question) async throws {
 @Test func nonFiniteNumbersAreStringsAtEveryDepth() async throws {
     let mock = MockTransport()
     _ = try await client(mock).systemOne(state: ["values": [.number(.nan), .number(.infinity), .number(-.infinity)]],
-        questions: ["q": .choice(instructions: ["n": .number(.nan)], criteria: ["a": ["n": .number(.infinity)]])],
+        questions: ["q": .choice(instructions: ["n": .number(.nan)], criteria: ["a": ["n": .number(.infinity)]]),
+                    "noul": .noul(instructions: ["n": .number(.nan)]),
+                    "score": .score(criteria: [["n": .number(.infinity)]]),
+                    "box": .box(instructions: ["n": .number(-.infinity)])],
         extraBody: ["extra": .number(-.infinity)])
     let json = try JSONDecoder().decode(JSONValue.self, from: #require(await mock.requests.first?.body))
     #expect(json["state"]?["values"] == ["NaN", "Infinity", "-Infinity"])
     #expect(json["questions"]?["q"]?["instructions"]?["n"] == "NaN")
     #expect(json["questions"]?["q"]?["criteria"]?["a"]?["n"] == "Infinity")
+    #expect(json["questions"]?["noul"]?["instructions"]?["n"] == "NaN")
+    #expect(json["questions"]?["score"]?["criteria"] == [["n": "Infinity"]])
+    #expect(json["questions"]?["box"]?["instructions"]?["n"] == "-Infinity")
     #expect(json["extra"] == "-Infinity")
 }
 

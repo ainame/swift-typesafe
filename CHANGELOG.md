@@ -3,6 +3,10 @@
 Versions follow [Semantic Versioning](https://semver.org). MAJOR.MINOR follows the [Python SDK](https://github.com/typesafe-ai/typesafe-sdk-python) release it implements. PATCH is owned by this package, so it can differ from the Python patch number. See [Versioning](README.md#versioning).
 Each entry names the Python release it implements. Upstream minor releases can include breaking changes while the SDK is 0.x.
 
+## Unreleased
+
+Implements Python SDK 0.7.6. Question model non-finite numbers already serialize as strings; regression coverage now includes Noul, Choice, Score, and Box.
+
 ## 0.7.5 - 2026-10-16
 
 Implements Python SDK 0.7.5. [#10](https://github.com/ainame/swift-typesafe/pull/10)
