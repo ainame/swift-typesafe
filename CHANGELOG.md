@@ -5,7 +5,7 @@ Each entry names the Python release it implements. Upstream minor releases can i
 
 ## Unreleased
 
-Implements Python SDK 0.7.6. Question model non-finite numbers already serialize as strings; regression coverage now includes Noul, Choice, Score, and Box.
+Implements Python SDK 0.7.6. Its fix serializes non-finite numbers in question instructions and criteria as strings instead of `null`. The Swift SDK already did this, so no runtime behavior changes; regression coverage now includes Noul, Choice, Score, and Box.
 
 ## 0.7.5 - 2026-10-16
 
