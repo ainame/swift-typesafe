@@ -1,6 +1,6 @@
-# Python 0.7.5 parity
+# Python 0.7.6 parity
 
-The primary reference is `vendor/typesafe-sdk-python` at `f36e68549ceca3191e5791e5f99ea1baa1a258b5` (v0.7.5). Reviewed changes since 0.7.2 include stricter Choice/Noul validation, non-finite number strings, image assets and multipart bodies, scoped attachments, Box questions/answers, zstd compression, and bounded debug body logging. JS 0.7.0 at `b844cd1aca12855a5d24a2df52a1401c86e7d37a` is a secondary reference.
+The primary reference is `vendor/typesafe-sdk-python` at `023fdc925d740a6ab4a7a31488b75c90e6bd289e` (v0.7.6). Python 0.7.6 fixes non-finite number serialization in question models, already handled by Swift JSONValue. Reviewed changes since 0.7.2 include stricter Choice/Noul validation, non-finite number strings, image assets and multipart bodies, scoped attachments, Box questions/answers, zstd compression, and bounded debug body logging. JS 0.7.0 at `b844cd1aca12855a5d24a2df52a1401c86e7d37a` is a secondary reference.
 
 ## Coverage
 
