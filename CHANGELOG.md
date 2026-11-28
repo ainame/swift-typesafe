@@ -3,9 +3,13 @@
 Versions follow [Semantic Versioning](https://semver.org). MAJOR.MINOR follows the [Python SDK](https://github.com/typesafe-ai/typesafe-sdk-python) release it implements. PATCH is owned by this package, so it can differ from the Python patch number. See [Versioning](README.md#versioning).
 Each entry names the Python release it implements. Upstream minor releases can include breaking changes while the SDK is 0.x.
 
-## Unreleased
+## 0.7.6 - 2026-11-28
 
-Implements Python SDK 0.7.6. Its fix serializes non-finite numbers in question instructions and criteria as strings instead of `null`. The Swift SDK already did this, so no runtime behavior changes; regression coverage now includes Noul, Choice, Score, and Box.
+Implements Python SDK 0.7.6.
+
+### Changed
+
+- Sync the Python SDK 0.7.6 reference and add regression coverage for non-finite numbers in Noul, Choice, Score, and Box questions. Python now serializes these numbers as strings instead of `null`; Swift already did so, with no runtime behavior change. [#12](https://github.com/ainame/swift-typesafe/pull/12)
 
 ## 0.7.5 - 2026-10-16
 

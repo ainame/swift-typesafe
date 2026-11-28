@@ -14,7 +14,7 @@ MAJOR.MINOR follows the Python SDK release; PATCH belongs to this package (see [
 
 | Swift release | Python SDK | Notes |
 | --- | --- | --- |
-| 0.7.6 (planned) | 0.7.6 | Question model non-finite number serialization parity |
+| 0.7.6 | 0.7.6 | Question model non-finite number serialization parity |
 | 0.7.5 | 0.7.5 | Images, Box, compression, and request validation sync |
 | 0.7.4 | 0.7.2 | Swift-only: preserve Choice and Noul criteria order |
 | 0.7.3 | 0.7.2 | Upstream packaging and documentation sync; no runtime change |
